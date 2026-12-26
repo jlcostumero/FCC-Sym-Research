@@ -21,5 +21,6 @@ CONTEXTO_SESION_PREPRINT.md
 paper/
 results/informe_*.md
 results/figures/blindaje_scaling_5seeds.png
+publication/*.zip
 AGENTS.md
 estado.md
