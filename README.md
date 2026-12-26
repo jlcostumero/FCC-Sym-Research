@@ -1,8 +1,8 @@
 # Do FCC Stencils Help? A Controlled Ablation of $O_h$-Equivariant 3D Neural Surrogates
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25669188.svg)](https://doi.org/10.5281/zenodo.25669188)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25669309.svg)](https://doi.org/10.5281/zenodo.25669309)
 
-**Working Paper `WP-2026-FCC-01`** · **DOI (`v1.1.2` PDF + Archive):** [`10.5281/zenodo.25669188`](https://doi.org/10.5281/zenodo.25669188) (`v1.1.1`: [`10.5281/zenodo.25669177`](https://doi.org/10.5281/zenodo.25669177)) · **Author:** José Luis Costumero Burgos ([ORCID 0009-0009-6913-6954](https://orcid.org/0009-0009-6913-6954))  
+**Working Paper `WP-2026-FCC-01`** · **DOI (`v1.1.3` Final PDF + Archive):** [`10.5281/zenodo.25669309`](https://doi.org/10.5281/zenodo.25669309) · **Author:** José Luis Costumero Burgos ([ORCID 0009-0009-6913-6954](https://orcid.org/0009-0009-6913-6954))  
 **Target Categories:** `cs.LG` (cross-list `physics.comp-ph`) · **License:** CC-BY-4.0 (manuscript) / MIT (code) / CC0-1.0 (datasets)
 
 - 📄 **Compiled PDF Preprint:** [`publication/working_paper.pdf`](publication/working_paper.pdf)
