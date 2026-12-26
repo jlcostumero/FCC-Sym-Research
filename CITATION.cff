@@ -3,6 +3,7 @@ message: "If you use this manuscript, PyTorch FCC stencil implementations, or be
 title: "Do FCC Stencils Help? A Controlled Ablation of Oh-Equivariant 3D Neural Surrogates"
 type: software
 version: "1.1.1"
+doi: "10.5281/zenodo.25669177"
 date-released: "2026-12-26"
 license: "MIT"
 abstract: "Controlled empirical ablation comparing face-centered cubic (FCC-Sym12, FCC-Sym18), simple cubic (Cubic-Sym6, Cubic-Edge12, Cubic-Sym27, CubicCNN3D), and body-centered cubic (BCC-Sym8) 3D neural surrogates under strict parameter parity, exact octahedral (Oh) symmetry, and identical non-redundant shell descriptors across 3D denoising and 3D continuous wave propagation (15 paired seeds, up to 50 autoregressive steps)."
@@ -27,4 +28,5 @@ preferred-citation:
       given-names: "José Luis"
       orcid: "https://orcid.org/0009-0009-6913-6954"
   year: 2026
+  doi: "10.5281/zenodo.25669177"
   notes: "Working Paper WP-2026-FCC-01 (cs.LG / physics.comp-ph; CC-BY-4.0 manuscript, MIT code, CC0-1.0 datasets)."
