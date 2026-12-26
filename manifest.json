@@ -1,0 +1,79 @@
+{
+  "study_id": "WP-2026-FCC-01",
+  "version": "1.1.0",
+  "generated_utc": "2026-12-26T21:49:26.130366+00:00",
+  "qa_status": "PASS",
+  "bib_entries": 11,
+  "cited_keys": 11,
+  "ssot_macros": 101,
+  "files": {
+    "experiments/run_blindaje_gpu.py": {
+      "size_bytes": 19188,
+      "sha256": "8f2a73975262f41db7ae4995551801eb025aa1811d9f68286610f6c0491b5cab"
+    },
+    "experiments/run_revisor_r1_gpu.py": {
+      "size_bytes": 17505,
+      "sha256": "69f44ff09da174e762ba69d4ddb165e231f3a039882945120d7f310d2b5fd0c3"
+    },
+    "experiments/run_revisor_r2_final.py": {
+      "size_bytes": 15280,
+      "sha256": "b2f238148f66623aafcfa7c6c42623db230e805df09fe0e1ff286328bb05b997"
+    },
+    "experiments/run_revisor_r3_decisive.py": {
+      "size_bytes": 18038,
+      "sha256": "95b6ae9b8088577db6c7ca49915609230061489c3415dbf528292b3bbb2856d5"
+    },
+    "experiments/plot_paper_figures.py": {
+      "size_bytes": 10404,
+      "sha256": "186e813cec94bf699b3e4930098ceb66e844341c859f3e0d7129b75ec47708a7"
+    },
+    "results/blindaje_gpu.json": {
+      "size_bytes": 6807,
+      "sha256": "fea2090f4f697c90fe1e0406b23dc77b051a0489bf0795acc795589ebaa0840c"
+    },
+    "results/revisor_r1_gpu.json": {
+      "size_bytes": 2503,
+      "sha256": "570fd9a6301bb3f40c0535de5b56733022e02d58d400d6882c34ddc33bc74263"
+    },
+    "results/revisor_r2_final.json": {
+      "size_bytes": 8846,
+      "sha256": "d17971949d56443f65e5647d4849302cf1a3ceb9ee58fec023d18943154055f0"
+    },
+    "results/revisor_r3_decisive.json": {
+      "size_bytes": 5958,
+      "sha256": "d0badabc7f80b5e45962dbcab42380bb4d9424843d0fb045f1517e6e09b6e4b3"
+    },
+    "results/figures/fig1_denoising_artifact.pdf": {
+      "size_bytes": 31424,
+      "sha256": "624eb6df4ae57feaae8cd950aa74d1bb321051c70ea939b05481904236953f49"
+    },
+    "results/figures/fig2_wave3d_r2_15seeds.pdf": {
+      "size_bytes": 31921,
+      "sha256": "ccc622800c1927a819a2a60c59e4033961906ce199c6aa0f7814d5838b852800"
+    },
+    "kb/sources_and_references.yaml": {
+      "size_bytes": 3873,
+      "sha256": "cc144c3cc2ada81321b28d0ced4dcebe8269d9c4bc2f32195300bb7bce596056"
+    },
+    "publication/scripts/compute_ssot_metrics.py": {
+      "size_bytes": 11202,
+      "sha256": "531934375407df15f76cf7da6e58e80ddcb304e0e876256709ed2b62fe9ba25d"
+    },
+    "publication/metrics_macros.tex": {
+      "size_bytes": 3844,
+      "sha256": "23e322633338647ae06b94cded01e613d46bd71d9f02b9fe409b55c982a8d0ca"
+    },
+    "publication/references.bib": {
+      "size_bytes": 5018,
+      "sha256": "578e13e8139d767f3137c1a08d86e02322d769cff172b3d6dd70617a042abd94"
+    },
+    "publication/working_paper.tex": {
+      "size_bytes": 24480,
+      "sha256": "abce2ceab8a948c0c86eef39e2e413cc690da45427397e4365edf759e106a41f"
+    },
+    "publication/resumen_ejecutivo_es.md": {
+      "size_bytes": 2519,
+      "sha256": "8704c17dd6768bade44b6b976de1b5419267d165510333bd79d95238aaafc590"
+    }
+  }
+}

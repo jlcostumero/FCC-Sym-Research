@@ -1,0 +1,95 @@
+# Verified Bibliography Registry (T-010 / T-015) — FCC-Sym-Research
+# Every entry carries a verifiable arXiv ID or DOI. No hallucinated citations.
+
+references:
+  - key: cohen2016group
+    authors: "Cohen, Taco; Welling, Max"
+    year: 2016
+    title: "Group Equivariant Convolutional Networks"
+    venue: "ICML 2016, PMLR 48:2990-2999"
+    arxiv: "1602.07576"
+    role: "Foundational discrete group-equivariant CNNs"
+
+  - key: worrall2018cubenet
+    authors: "Worrall, Daniel; Brostow, Gabriel"
+    year: 2018
+    title: "CubeNet: Equivariance to 3D Rotation and Translation"
+    venue: "ECCV 2018, pp. 567-584"
+    doi: "10.1007/978-3-030-01228-1_35"
+    arxiv: "1804.04458"
+    role: "3D octahedral/cubic equivariant convolutional networks"
+
+  - key: hoogeboom2018hexaconv
+    authors: "Hoogeboom, Emiel; Peters, Jorn W. T.; Cohen, Taco S.; Welling, Max"
+    year: 2018
+    title: "HexaConv"
+    venue: "ICLR 2018"
+    arxiv: "1803.02108"
+    role: "Natural 2D hexagonal lattice convolution (2D analog of FCC)"
+
+  - key: weiler20183d
+    authors: "Weiler, Maurice; Geiger, Mario; Welling, Max; Boomsma, Wouter; Cohen, Taco S."
+    year: 2018
+    title: "3D Steerable CNNs: Learning Rotationally Equivariant Features in Volumetric Data"
+    venue: "NeurIPS 2018"
+    arxiv: "1807.02547"
+    role: "Continuous SO(3)-equivariant 3D volumetric convolutions"
+
+  - key: batzner2022nequip
+    authors: "Batzner, Simon; Musaelian, Albert; Sun, Lixin; Geiger, Mario; Mailoa, Jonathan P.; Kornbluth, Mordechai; Molinari, Nicola; Smidt, Tess E.; Kozinsky, Boris"
+    year: 2022
+    title: "E(3)-equivariant graph neural networks for data-efficient and accurate interatomic potentials"
+    venue: "Nature Communications 13, 2453"
+    doi: "10.1038/s41467-022-29939-5"
+    arxiv: "2101.03164"
+    role: "Continuous E(3)-equivariant atomistic GNNs"
+
+  - key: batatia2022mace
+    authors: "Batatia, Ilyes; Kovacs, David Peter; Simm, Gregor N. C.; Ortner, Christoph; Csanyi, Gabor"
+    year: 2022
+    title: "MACE: Higher Order Equivariant Message Passing Neural Networks for Fast and Accurate Force Fields"
+    venue: "NeurIPS 2022"
+    arxiv: "2206.07697"
+    role: "Higher-order equivariant message passing for 3D physical systems"
+
+  - key: liao2023equiformer
+    authors: "Liao, Yi-Lun; Smidt, Tess"
+    year: 2023
+    title: "Equiformer: Equivariant Graph Attention Transformer for 3D Atomistic Graphs"
+    venue: "ICLR 2023"
+    arxiv: "2206.11990"
+    role: "Equivariant 3D attention architectures"
+
+  - key: brandstetter2022message
+    authors: "Brandstetter, Johannes; Worrall, Daniel; Welling, Max"
+    year: 2022
+    title: "Message Passing Neural PDE Solvers"
+    venue: "ICLR 2022"
+    arxiv: "2202.03376"
+    role: "Autoregressive neural PDE surrogate rollouts and stability"
+
+  - key: li2021fourier
+    authors: "Li, Zongyi; Kovachki, Nikola; Azizzadenesheli, Kamyar; Liu, Burigede; Bhattacharya, Kaushik; Stuart, Andrew; Anandkumar, Anima"
+    year: 2021
+    title: "Fourier Neural Operator for Parametric Partial Differential Equations"
+    venue: "ICLR 2021"
+    arxiv: "2010.08895"
+    role: "Grid-based neural operator benchmark context"
+
+  - key: weimar2026cubic
+    authors: "Weimar; Oettel; Simon"
+    year: 2026
+    title: "Cubic-Equivariant Neural Density Functional Theory for Three-Dimensional Lattice Fluids"
+    venue: "arXiv preprint"
+    arxiv: "2608.08137"
+    url: "https://arxiv.org/abs/2608.08137"
+    role: "Recent cubic-equivariant antecedent in classical DFT (verified in R1/R3)"
+
+  - key: cheng2026equivariant
+    authors: "Cheng, Bingqing"
+    year: 2026
+    title: "Equivariant learning of a transferable three-dimensional classical density functional"
+    venue: "arXiv preprint"
+    arxiv: "2608.13506"
+    url: "https://arxiv.org/abs/2608.13506"
+    role: "Recent O_h-adapted descriptor antecedent in 3D density fields (verified in R1/R3)"

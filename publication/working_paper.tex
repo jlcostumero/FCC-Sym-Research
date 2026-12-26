@@ -1,0 +1,272 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=2.2cm,bottom=2.2cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[sort&compress,numbers]{natbib}
+\usepackage{xurl}
+\usepackage{placeins}
+\usepackage[colorlinks=true,
+            linkcolor=black,
+            citecolor=black,
+            urlcolor=MidnightBlue,
+            pdfauthor={Jose Luis Costumero Burgos},
+            pdftitle={Do FCC Stencils Help? A Controlled Ablation of Oh-Equivariant 3D Neural Surrogates}]{hyperref}
+
+% Single Source of Truth (SSOT) macros generated algorithmically (T-020, v1.1.0)
+\input{metrics_macros.tex}
+
+% Standard Header and Footer setup (Official Working Paper Template)
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small \textit{Working Paper Series $\cdot$ Geometric Deep Learning \& Scientific ML}}
+\fancyhead[R]{\small \textbf{WP-2026-FCC-01} $\cdot$ \today}
+\fancyfoot[L]{\small \textit{Costumero Burgos $\cdot$ Do FCC Stencils Help? ($O_h$-Equivariant 3D Neural Surrogates)}}
+\fancyfoot[R]{\small Page \thepage}
+
+% Anti-Orphan and Anti-Widow Strict Penalties
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{3.8pt}
+\emergencystretch 3em
+
+\begin{document}
+
+% --- METADATA HEADER ---
+\begin{flushleft}
+{\footnotesize \textbf{WORKING PAPER SERIES IN SCIENTIFIC MACHINE LEARNING AND GEOMETRIC DEEP LEARNING} $\cdot$ \textbf{WP-2026-FCC-01}} \\
+{\footnotesize Date: \today $\cdot$ Version 1.1.0 $\cdot$ Replication Repository: \url{https://github.com/jlcostumero/FCC-Sym-Research} $\cdot$ License: \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}}
+\end{flushleft}
+\vspace{0.6em}
+\hrule height 1.2pt
+\vspace{1.0em}
+
+% --- TITLE & AUTHOR ---
+\begin{center}
+{\LARGE \textbf{Do FCC Stencils Help? A Controlled Ablation of $O_h$-Equivariant 3D Neural Surrogates}}\\[0.8em]
+{\normalsize \textbf{Jos\'e Luis Costumero Burgos}\footnote{Corresponding author: \texttt{researcher@neuralmapsai.com}. Independent Applied Researcher $\cdot$ Madrid, Spain. ORCID: \href{https://orcid.org/0009-0009-6913-6954}{\texttt{0009-0009-6913-6954}}.}}\\[0.3em]
+{\small \textit{Independent Applied Research $\cdot$ Madrid, Spain}}\\[0.4em]
+{\small Date: \today}
+\end{center}
+\vspace{0.8em}
+
+% --- STRUCTURED ABSTRACT (150-250 WORDS, LINKED TO SSOT MACROS) ---
+\begin{center}
+\begin{minipage}{0.94\textwidth}
+\small
+\noindent\textbf{Abstract.}
+We conduct a controlled empirical ablation to test whether replacing standard 3D cubic stencils with a face-centered cubic (FCC) 12-neighbor lattice (\texttt{FCC-Sym12}) or its two-shell $12+6$ extension (\texttt{FCC-Sym18}) improves 3D neural surrogates under strict parameter parity ($\approx 11.2\text{k}$--$11.8\text{k}$ parameters), exact octahedral ($O_h$) symmetry, and identical non-redundant $[h, \mathcal{L}_s]$ shell descriptors across all experiments. Our answer is \textbf{no}: once every confounding factor is isolated, all apparent advantages of FCC vanish, and standard single-shell \texttt{Cubic-Sym6} emerges as the strongest overall architecture. First, in 3D denoising ($\sim 4{,}000$ nodes, 5 seeds), adding noise \emph{before} trilinear sampling onto non-aligned grids manufactures a spurious $\sim 35\%$ FCC gain; adding noise \emph{after} sampling under strict $[h, \mathcal{L}_s]$ descriptors reverses the ranking, with \texttt{BCC-Sym8} (\PostDenBCC) and \texttt{Cubic-Sym6} (\PostDenCubicSix) both outperforming \texttt{FCC-Sym12} (\PostDenFCCOne). Second, in under-resolved 3D wave dynamics ($\sim 1{,}350$ nodes, 15 paired seeds), single-shell stencils (\texttt{Cubic-Sym6}, \texttt{FCC-Sym12}; $C=43$) dramatically outperform multi-shell stencils (\texttt{FCC-Sym18}, \texttt{Cubic-Sym27}; Wilcoxon $p=\PWilcoxCubSixVsCubTwe$, $0/15$ vs.\ $10/15$ divergences at 50 steps), but \texttt{FCC-Sym12} (\MedFCCOneMedTwenty{} at 20p; \MedFCCOneMedFifty{} at 50p, worse than classical FDTD \ClMedCubFifty{} on \FCCWorseFDTDFif/15 seeds) does \emph{not} beat width-matched \texttt{Cubic-Sym6} (\MedCubSixMedTwenty{} at 20p, $p=\PWilcoxOneVsCubSixTwe$; \MedCubSixMedFifty{} at 50p, $p=\PWilcoxOneVsCubSixFif$). Third, at finer resolution ($\sim 4{,}000$ nodes, 5 seeds), \texttt{Cubic-Sym6} (\LrgCubSixMedTwe{} at 20p, \LrgCubSixMedFif{} at 50p) outperforms both FCC variants and classical FDTD (\ClLrgCubFifty). A spectral CFL audit explains why: multi-shell and high-degree stencils push the coupled leapfrog operator close to the stability boundary ($\sum d_s k_s = \CFLCubTwSeven$--\CFLFCCTwo{} vs.\ $\CFLCubSix$ for \texttt{Cubic-Sym6}).
+\vspace{0.5em}
+
+\noindent\textbf{Keywords:} Face-centered cubic lattice, $O_h$-equivariant neural networks, 3D neural PDE surrogates, single-shell vs.\ multi-shell stencils, CFL stability, interpolation bias.
+
+\noindent\textbf{arXiv / ACM Classification:} \texttt{cs.LG}; \texttt{physics.comp-ph}.
+\end{minipage}
+\end{center}
+\vspace{0.8em}
+\hrule height 0.6pt
+\vspace{1.0em}
+
+% --- SECTION 1: INTRODUCTION ---
+\section{Introduction}
+Standard 3D neural PDE surrogates and volumetric convolutional networks operate almost exclusively on simple cubic grids~\cite{li2021fourier,brandstetter2022message}. In crystallography and computational physics, however, the face-centered cubic (FCC) lattice provides the densest sphere packing in $\mathbb{R}^3$ and a single first coordination shell of 12 equidistant neighbors at distance $a/\sqrt{2}$, motivating the hypothesis that FCC stencils could yield more isotropic and accurate 3D neural surrogates.
+
+Prior work on discrete group-equivariant convolutions---including G-CNNs~\cite{cohen2016group}, CubeNet~\cite{worrall2018cubenet}, 3D Steerable CNNs~\cite{weiler20183d}, and hexagonal 2D convolutions in HexaConv~\cite{hoogeboom2018hexaconv}---established the value of matching filter symmetry to lattice geometry. In atomistic modeling, continuous $E(3)$-equivariant networks such as NequIP~\cite{batzner2022nequip}, MACE~\cite{batatia2022mace}, and Equiformer~\cite{liao2023equiformer} operate on irregular point clouds, while recent preprints in classical density functional theory~\cite{weimar2026cubic,cheng2026equivariant} apply cubic-equivariant neural functionals and symmetry-adapted descriptors to 3D density fields. Yet a controlled head-to-head ablation isolating \emph{FCC vs.\ cubic (and BCC) lattice stencils}---while also controlling for the number of neighbor shells ($S=1$ vs.\ $S>1$), hidden width, interpolation bias, and CFL stability---has been missing.
+
+We audit every confounding factor systematically. Our main finding is a clean negative result on FCC combined with an actionable architectural lesson: \textbf{single-shell $O_h$-equivariant stencils outperform multi-shell stencils on 3D wave rollouts due to higher hidden width and larger CFL margin, and standard \texttt{Cubic-Sym6} matches or beats \texttt{FCC-Sym12} across every regime tested.}
+
+% --- SECTION 2: METHODOLOGY ---
+\section{Unified Architecture, Descriptors, and Experimental Controls}
+
+\subsection{Unified $O_h$-Equivariant Architecture (\texttt{StrictMultiShellWaveNet} and Denoiser)}
+All models operate on periodic $[0,1)^3$ domains discretized onto Simple Cubic ($n^3$ nodes; $O_h$ orbits of $6, 12, 8$ neighbors), FCC ($4n^3$ nodes; $12$ nearest and $6$ axial neighbors), or BCC ($2n^3$ nodes; $8$ nearest neighbors). To guarantee strict architectural equivalence across \emph{both} 3D denoising and 3D wave propagation (no \texttt{abs\_mean} nonlinearities, no redundant \texttt{mean}/\texttt{lap} features), every layer $l$ receives strictly the node embedding and its $S$ discrete shell Laplacians:
+\begin{equation}
+z_i^{(l)} = \big[\, h_i^{(l)},\; \mathcal{L}_1(h^{(l)})_i,\; \dots,\; \mathcal{L}_S(h^{(l)})_i \,\big] \in \mathbb{R}^{(1+S)C}, \qquad \mathcal{L}_s(x)_i = \sum_{j \in \mathcal{N}_s(i)} (x_j - x_i).
+\end{equation}
+For 3D wave dynamics, all four models (\texttt{Cubic-Sym6}, \texttt{FCC-Sym12}, \texttt{FCC-Sym18}, \texttt{Cubic-Sym27}) share the identical conservative leapfrog backbone:
+\begin{equation}
+u_{t+1} = 2 u_t - u_{t-1} + \sum_{s=1}^{S} \operatorname{softplus}(k_s)\,\mathcal{L}_s(u_t) + f_\theta(u_{t-1}, u_t),
+\end{equation}
+where $f_\theta$ is a 3-layer residual MLP (\texttt{GELU}, zero-initialized output head) and raw couplings $k_s$ are initialized identically across lattices to $-2.0$ for shell~1 ($\operatorname{softplus}(-2.0) \approx 0.1269$) and $-3.0$ for additional shells ($\operatorname{softplus}(-3.0) \approx 0.0486$). Crucially, \texttt{Cubic-Sym6} ($S=1, C=\HiddenCubicSix$) provides an exact width- and parameter-matched single-shell control for \texttt{FCC-Sym12} ($S=1, C=\HiddenFCCTwelve$; Table~\ref{tab:params}).
+
+\begin{table}[t]
+\centering
+\caption{Exact parameter parity for \texttt{StrictMultiShellWaveNet} (3 layers, $\text{in}=2$, SSOT macros).}
+\label{tab:params}
+\small
+\begin{tabular}{llcccccc}
+\toprule
+Model & Lattice & $O_h$ Shells ($S$) & Layer Input & Hidden $C$ & Stem & $3\times$Layer & Total Params \\
+\midrule
+\texttt{Cubic-Sym6}  & Cubic & 1 (6)        & $2C \to C$ & \HiddenCubicSix         & 129 & 11,223 & \textbf{\ParamsCubicSix} \\
+\texttt{FCC-Sym12}   & FCC   & 1 (12)       & $2C \to C$ & \HiddenFCCTwelve        & 129 & 11,223 & \textbf{\ParamsFCCTwelve} \\
+\texttt{FCC-Sym18}   & FCC   & 2 (12, 6)    & $3C \to C$ & \HiddenFCCEighteen      & 105 & 11,130 & \textbf{\ParamsFCCEighteen} \\
+\texttt{Cubic-Sym27} & Cubic & 3 (6, 12, 8) & $4C \to C$ & \HiddenCubicTwentySeven &  93 & 11,625 & \textbf{\ParamsCubicTwentySeven} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reference PDE, Classical Baselines, and Training Protocol}
+We integrate $\partial_{tt} u = c^2 \nabla^2 u$ on a common fine $64^3$ periodic grid using 4th-order spatial finite differences and 8 leapfrog substeps per macro-frame, sampling onto \texttt{Medium} ($1{,}372$ FCC vs.\ $1{,}331$ Cubic) and \texttt{Large} ($4{,}000$ FCC vs.\ $4{,}096$ Cubic) lattices ($28$ train / $8$ val trajectories of $T=24$, and $12$ / $10$ test trajectories of $T=54$ for 20- and 50-step rollouts). Non-neural baselines calibrate scalar leapfrog integrators $u_{t+1} = 2u_t - u_{t-1} + k_{\text{eff}}\mathcal{L}_1(u_t)$ by exact linear least squares on validation data. All neural models are trained on an NVIDIA RTX 5060 Ti (PyTorch 2.11+cu128) with AdamW ($\text{lr}=3\times 10^{-3}$, $\text{wd}=10^{-4}$, 40 epochs, rollout horizon $2$, stride $2$) across 15 paired seeds ($0\text{--}14$) on \texttt{Medium} and 5 paired seeds ($0\text{--}4$) on \texttt{Large}.
+
+% --- SECTION 3: RESULTS ---
+\section{Results}
+
+\subsection{3D Denoising: Exposing the Trilinear Interpolation Artifact}
+Adding Gaussian noise to a $64^3$ field \emph{before} trilinearly sampling onto each lattice produced a spurious $\sim 35\%$ error reduction for FCC (\PreDenFCCOne{} / \PreDenFCCTwo{} vs.\ \PreDenCubic{} for \texttt{Cubic-Sym27}) solely because cubic grids ($8^3, 16^3$) align with exact $64^3$ voxels whereas FCC nodes interpolate across 8 voxels, pre-smoothing the noise. Adding identical i.i.d.\ noise \emph{after} sampling ($\text{raw NRMSE} \approx 0.276\text{--}0.278$) and evaluating all six $O_h$ lattices under the exact same strict $[h, \mathcal{L}_s]$ denoiser (zero \texttt{abs\_mean}) eliminates the artifact completely (Figure~\ref{fig:denoise}, Table~\ref{tab:denoise}): \texttt{BCC-Sym8} (\PostDenBCC) and \texttt{Cubic-Sym6} (\PostDenCubicSix) both outperform \texttt{FCC-Sym12} (\PostDenFCCOne). Note that \texttt{Cubic-Edge12} preserves $(i+j+k)\bmod 2$ and partitions the cubic grid into two disconnected FCC sublattices; it serves strictly as a connectivity control.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../results/figures/fig1_denoising_artifact.pdf}
+\caption{(a) Pre-sampling noise creates a spurious $-35\%$ FCC gain that vanishes under post-sampling noise. (b) Corrected post-sampling denoising NRMSE under strict $[h, \mathcal{L}_s]$ descriptors across six $O_h$ lattices ($\sim 4{,}000$ nodes, 5 seeds) vs.\ no-network local-mean baselines.}
+\label{fig:denoise}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Corrected post-sampling 3D denoising with strict $[h, \mathcal{L}_s]$ descriptors ($\sim 4{,}000$ nodes, 5 seeds).}
+\label{tab:denoise}
+\small
+\begin{tabular}{llcccc}
+\toprule
+Model & Lattice (Nodes) & Hidden / Params & Raw Input & Local Mean (no net) & Test NRMSE ($\downarrow$) \\
+\midrule
+\texttt{BCC-Sym8}     & BCC (4,394)   & 43 / 11,353 & 0.2783 & 0.1742 & \textbf{\PostDenBCC{} $\pm$ \PostDenBCCStd} \\
+\texttt{Cubic-Sym6}   & Cubic (4,096) & 43 / 11,353 & 0.2756 & 0.1649 & \PostDenCubicSix{} $\pm$ \PostDenCubicSixStd \\
+\texttt{FCC-Sym18}    & FCC (4,000)   & 35 / 11,236 & 0.2780 & 0.1870 & \PostDenFCCTwo{} $\pm$ \PostDenFCCTwoStd \\
+\texttt{Cubic-Sym27}  & Cubic (4,096) & 31 / 11,719 & 0.2756 & 0.1649 & \PostDenCubic{} $\pm$ \PostDenCubicStd \\
+\texttt{FCC-Sym12}    & FCC (4,000)   & 43 / 11,353 & 0.2780 & 0.1870 & \PostDenFCCOne{} $\pm$ \PostDenFCCOneStd \\
+\texttt{Cubic-Edge12} & Cubic (4,096) & 43 / 11,353 & 0.2756 & 0.2635 & \PostDenEdge{} $\pm$ \PostDenEdgeStd \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{3D Wave Propagation (\texttt{Medium}, $\sim 1{,}350$ Nodes, 15 Paired Seeds)}
+Comparing all four unified models on \texttt{Medium} resolves the decisive control (Figure~\ref{fig:wave}a--b, Table~\ref{tab:wave_med}):
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Single-shell stencils ($S=1, C=43$) dominate multi-shell stencils ($S=2,3$):} Both \texttt{Cubic-Sym6} and \texttt{FCC-Sym12} achieve $0/15$ divergences at 50 steps and beat \texttt{Cubic-Sym27} ($10/15$ divergences, paired Wilcoxon $p = \PWilcoxCubSixVsCubTwe$, $15/15$ seeds) and \texttt{FCC-Sym18} ($2/15$ divergences, $p = \PWilcoxCubSixVsTwoTwe$ for \texttt{Cubic-Sym6}, $p = \PWilcoxOneVsTwoTwe$ for \texttt{FCC-Sym12}).
+\item \textbf{FCC geometry provides no advantage over width-matched \texttt{Cubic-Sym6}:} \texttt{FCC-Sym12} (\MedFCCOneMedTwenty{} at 20p; \MedFCCOneMedFifty{} at 50p) and \texttt{Cubic-Sym6} (\MedCubSixMedTwenty{} at 20p; \MedCubSixMedFifty{} at 50p) are statistically indistinguishable (paired Wilcoxon $p = \PWilcoxOneVsCubSixTwe$ at 20p, $p = \PWilcoxOneVsCubSixFif$ at 50p), with \texttt{Cubic-Sym6} edging ahead in median and lower variance ($0.0139$ vs.\ $0.0255$).
+\item \textbf{Honest comparison with classical FDTD:} At 20 steps, \texttt{Cubic-Sym6} beats classical \texttt{Cubic-6 FDTD} (\ClMedCubTwenty) on \CubSixBeatsFDTDTwe/15 seeds and \texttt{FCC-Sym12} beats it on \FCCBeatsFDTDTwe/15 seeds. At 50 steps, however, classical FDTD (\ClMedCubFifty) still outperforms \texttt{FCC-Sym12} (\MedFCCOneMedFifty, worse than FDTD on \FCCWorseFDTDFif/15 seeds, with \FCCGtHalfFif/15 seeds exceeding $0.5$), whereas \texttt{Cubic-Sym6} (\MedCubSixMedFifty) is the only neural model whose 50-step median beats FDTD (\CubSixBeatsFDTDFif/15 seeds).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../results/figures/fig2_wave3d_r2_15seeds.pdf}
+\caption{3D wave propagation rollouts across all four strict $[h, \mathcal{L}_s]$ models. (a--b) \texttt{Medium} ($\sim 1{,}350$ nodes, 15 paired seeds): single-shell \texttt{Cubic-Sym6} and \texttt{FCC-Sym12} tie ($p=\PWilcoxOneVsCubSixTwe$) and strongly outperform multi-shell \texttt{FCC-Sym18} and \texttt{Cubic-Sym27} ($p=\PWilcoxCubSixVsCubTwe$). (c) \texttt{Large} ($\sim 4{,}000$ nodes, 5 seeds): \texttt{Cubic-Sym6} outperforms both FCC models and classical FDTD at both 20 and 50 steps.}
+\label{fig:wave}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{3D wave propagation on \texttt{Medium} ($1{,}331$ Cubic vs.\ $1{,}372$ FCC, 15 paired seeds) + CFL spectral load.}
+\label{tab:wave_med}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Model / Baseline & Hidden / Params & 20p Mean $\pm$ Std & 20p Median [IQR] & 50p Median [IQR] & Div ($>2$) & $\sum d_s k_s$ \\
+\midrule
+Classical Cubic-6 FDTD  & --- & --- & \ClMedCubTwenty & \ClMedCubFifty & 0 & --- \\
+Classical FCC-12 Verlet & --- & --- & \ClMedFCCTwenty & \ClMedFCCFifty & 0 & --- \\
+\midrule
+\texttt{Cubic-Sym6} (1 shell)   & 43 / \ParamsCubicSix        & \textbf{\MedCubSixMeanTwenty{} $\pm$ \MedCubSixStdTwenty} & \textbf{\MedCubSixMedTwenty} [\MedCubSixIQRTwe] & \textbf{\MedCubSixMedFifty} [\MedCubSixIQRFif] & \textbf{\MedCubSixDiv/15} & \textbf{\CFLCubSix} \\
+\texttt{FCC-Sym12} (1 shell)    & 43 / \ParamsFCCTwelve       & \MedFCCOneMeanTwenty{} $\pm$ \MedFCCOneStdTwenty & \MedFCCOneMedTwenty{} [\MedFCCOneIQRTwe] & \MedFCCOneMedFifty{} [\MedFCCOneIQRFif] & \textbf{\MedFCCOneDiv/15} & \CFLFCCOne \\
+\texttt{FCC-Sym18} (2 shells)   & 35 / \ParamsFCCEighteen     & \MedFCCTwoMeanTwenty{} $\pm$ \MedFCCTwoStdTwenty & \MedFCCTwoMedTwenty{} [\MedFCCTwoIQRTwe] & \MedFCCTwoMedFifty{} [\MedFCCTwoIQRFif] & \MedFCCTwoDiv/15 & \CFLFCCTwo \\
+\texttt{Cubic-Sym27} (3 shells) & 31 / \ParamsCubicTwentySeven & \MedCubMeanTwenty{} $\pm$ \MedCubStdTwenty & \MedCubMedTwenty{} [\MedCubIQRTwe] & \MedCubMedFifty{} [\MedCubIQRFif] & \MedCubDiv/15 & \CFLCubTwSeven \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Fine Resolution (\texttt{Large}), CFL Stability Mechanism, and Negative Controls}
+At \texttt{Large} resolution ($4{,}096$ Cubic vs.\ $4{,}000$ FCC nodes, 5 seeds; Table~\ref{tab:wave_large}), \texttt{Cubic-Sym6} pulls decisively ahead (\LrgCubSixMedTwe{} at 20p, \LrgCubSixMedFif{} at 50p, beating classical FDTD \ClLrgCubFifty{} by $-35.5\%$), while \texttt{FCC-Sym12}, \texttt{FCC-Sym18}, and \texttt{Cubic-Sym27} lag behind at $\sim 0.040\text{--}0.045$ (20p) and $\sim 0.189\text{--}0.208$ (50p).
+
+\noindent\textbf{CFL Spectral Mechanism.} For the leapfrog update $u_{t+1} = 2u_t - u_{t-1} + \sum_s k_s \mathcal{L}_s(u_t)$, Gershgorin's bound on the negative Laplacian spectrum yields the stability requirement $\sum_s d_s k_s \le 2.0$ (where $d_s$ is the shell degree). Auditing the learned couplings across architectures (Table~\ref{tab:wave_med}) reveals that identical initialization ($\operatorname{softplus}(-2.0) \approx 0.127$, $\operatorname{softplus}(-3.0) \approx 0.049$) produces learned couplings near $k_1 \approx 0.120$ and $k_{s>1} \approx 0.046$, placing \texttt{Cubic-Sym6} ($\sum d_s k_s = \CFLCubSix$) deep inside the stable region, \texttt{FCC-Sym12} at $\CFLFCCOne$, and pushing multi-shell \texttt{Cubic-Sym27} ($\CFLCubTwSeven$, $10/15$ div) and \texttt{FCC-Sym18} ($\CFLFCCTwo$, $2/15$ div) close to the CFL boundary where residual neural corrections easily trigger exponential rollout blow-up.
+
+\noindent\textbf{Additional Controls and GPU Cost.} Removing $O_h$ symmetry causes FCC to diverge ($44.80 \pm 86.72$); flattening FCC onto 2D square grids loses to $D_4$-equivariant \texttt{Square-Sym9} ($0.1263$ vs.\ $0.1048$ in denoising; $0.1859$ vs.\ $0.1751$ in edges). Finally, without a custom fused CUDA/Triton kernel, gather-based $O_h$ layers incur higher memory and latency on an RTX 5060 Ti at \texttt{Large} (\texttt{FCC-Sym12}: \LatLrgFCCOne~ms / \VramLrgFCCOne~MB; \texttt{Cubic-Sym27}: \LatLrgCub~ms / \VramLrgCub~MB; \texttt{FCC-Sym18}: \LatLrgFCCTwo~ms / \VramLrgFCCTwo~MB) than cuDNN \texttt{CubicCNN3D} (\LatLrgCNN~ms / \VramLrgCNN~MB).
+
+\begin{table}[t]
+\centering
+\caption{3D wave propagation on \texttt{Large} ($4{,}096$ Cubic vs.\ $4{,}000$ FCC, 5 seeds).}
+\label{tab:wave_large}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Model / Baseline & 20p Mean $\pm$ Std & 20p Median & 50p Median & Div ($>2$) \\
+\midrule
+Classical Cubic-6 FDTD  & --- & \ClLrgCubTwenty & \ClLrgCubFifty & 0 \\
+Classical FCC-12 Verlet & --- & \ClLrgFCCTwenty & \ClLrgFCCFifty & 0 \\
+\midrule
+\texttt{Cubic-Sym6} (1 shell)   & \textbf{\LrgCubSixMeanTwe{} $\pm$ \LrgCubSixStdTwe} & \textbf{\LrgCubSixMedTwe} & \textbf{\LrgCubSixMedFif} & 0/5 \\
+\texttt{FCC-Sym12} (1 shell)    & \LrgFCCOneMeanTwe{} $\pm$ \LrgFCCOneStdTwe & \LrgFCCOneMedTwe & \LrgFCCOneMedFif & 0/5 \\
+\texttt{Cubic-Sym27} (3 shells) & \LrgCubMeanTwe{} $\pm$ \LrgCubStdTwe       & \LrgCubMedTwe    & \LrgCubMedFif    & 0/5 \\
+\texttt{FCC-Sym18} (2 shells)   & \LrgFCCTwoMeanTwe{} $\pm$ \LrgFCCTwoStdTwe & \LrgFCCTwoMedTwe & \LrgFCCTwoMedFif & 0/5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% --- SECTION 4: DISCUSSION & CONCLUSION ---
+\section{Discussion, Limitations, and Conclusion}
+This controlled ablation yields a clear negative answer to our title question and a practical design principle:
+(1)~\textbf{FCC stencils do not provide a verified advantage over simple cubic stencils} once trilinear interpolation bias (in 3D denoising) and single-shell width parity (via \texttt{Cubic-Sym6} in 3D waves) are properly controlled.
+(2)~\textbf{On 3D wave meshes under a fixed parameter budget, single-shell $O_h$-equivariant stencils (\texttt{Cubic-Sym6}, \texttt{FCC-Sym12}) are substantially more stable and accurate than multi-shell stencils (\texttt{Cubic-Sym27}, \texttt{FCC-Sym18})}, coinciding with both greater hidden width ($C=43$ vs.\ $31$--$35$) and a lower leapfrog CFL spectral load ($\sum d_s k_s = \CFLCubSix$--$\CFLFCCOne$ vs.\ $\CFLCubTwSeven$--$\CFLFCCTwo$).
+(3)~\textbf{Standard \texttt{Cubic-Sym6} is the overall winner}, beating classical FDTD at both 20 and 50 steps across \texttt{Medium} and \texttt{Large} without requiring non-Cartesian indexing.
+
+\noindent\textbf{Limitations.} All experiments use periodic $[0,1)^3$ domains, a linear scalar wave PDE, and identical unscaled $k_s$ initialization across degrees; scaling $k_s$ inversely with shell degree ($k_s \propto 1/d_s$) and testing non-periodic boundaries or nonlinear 3D PDEs remain open directions for future work.
+
+\FloatBarrier
+\section*{Declarations}
+\noindent\textbf{Reproducibility and Data Availability.} All Dockerfiles, PyTorch GPU scripts, raw per-seed JSON outputs, SSOT metric extractors, QA audit scripts, and SHA-256 verification hashes (\texttt{manifest.json}) are openly archived at \url{https://github.com/jlcostumero/FCC-Sym-Research}.\\
+\noindent\textbf{Competing Interests.} The author declares no competing financial or non-financial interests.\\
+\noindent\textbf{License.} Manuscript and figures are released under CC-BY-4.0; source code under MIT; numerical datasets under CC0-1.0.
+
+\FloatBarrier
+\appendix
+\section{Per-Seed Results on \texttt{Medium} (15 Paired Seeds)}
+\begin{table}[!ht]
+\centering
+\caption{Per-seed 20-step and 50-step rollout NRMSE on \texttt{Medium} (15 paired seeds).}
+\scriptsize
+\begin{tabular}{ccccccccc}
+\toprule
+Seed & \texttt{Cub-6} (20p) & \texttt{FCC-12} (20p) & \texttt{FCC-18} (20p) & \texttt{Cub-27} (20p) & \texttt{Cub-6} (50p) & \texttt{FCC-12} (50p) & \texttt{FCC-18} (50p) & \texttt{Cub-27} (50p) \\
+\midrule
+0  & 0.05421 & 0.06086 & 0.07545 & 0.25406 & 0.13636 & 0.24081 & 0.23669 & 2.49110 \\
+1  & 0.05917 & 0.12155 & 0.09522 & 0.22398 & 0.17617 & 0.89354 & 0.50359 & 3.19121 \\
+2  & 0.09891 & 0.04533 & 0.07479 & 0.14789 & 0.65489 & 0.14324 & 0.23679 & 4.94701 \\
+3  & 0.07483 & 0.04973 & 0.10466 & 0.26885 & 0.39771 & 0.17891 & 0.33641 & 4.59646 \\
+4  & 0.06135 & 0.09095 & 0.17254 & 0.17383 & 0.20415 & 0.58047 & 1.28531 & 8.32998 \\
+5  & 0.05727 & 0.12618 & 0.10802 & 0.17792 & 0.16396 & 0.75674 & 0.88123 & 1.69283 \\
+6  & 0.08744 & 0.07354 & 0.16415 & 0.19680 & 0.46159 & 0.23017 & 0.96915 & 1.61270 \\
+7  & 0.05542 & 0.07780 & 0.06522 & 0.17156 & 0.15090 & 0.30857 & 0.26689 & 311.56673 \\
+8  & 0.06821 & 0.05346 & 0.10692 & 0.46703 & 0.31284 & 0.22457 & 0.82194 & 13.96450 \\
+9  & 0.05359 & 0.06864 & 0.15515 & 0.08964 & 0.13079 & 0.34239 & 1.18201 & 0.39413 \\
+10 & 0.05752 & 0.05812 & 0.19568 & 0.28736 & 0.16990 & 0.23928 & 2.78302 & 2.89477 \\
+11 & 0.06623 & 0.06760 & 0.19286 & 0.11095 & 0.28027 & 0.43401 & 2.45414 & 57.73497 \\
+12 & 0.05948 & 0.08287 & 0.11673 & 0.14516 & 0.19555 & 0.65370 & 0.97647 & 1.18651 \\
+13 & 0.08580 & 0.03881 & 0.10790 & 0.16981 & 0.53051 & 0.11213 & 0.92769 & 1.67793 \\
+14 & 0.05912 & 0.08742 & 0.11277 & 0.25657 & 0.20831 & 0.55352 & 0.90060 & 15.28804 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

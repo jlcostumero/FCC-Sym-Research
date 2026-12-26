@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+.DS_Store
+Thumbs.db
+*.secret
+.env
+
+# Internal working drafts & legacy logs (kept local, excluded from public GitHub release)
+CONTEXTO_SESION_PREPRINT.md
+paper/
+results/informe_*.md
+results/figures/blindaje_scaling_5seeds.png
+AGENTS.md
+estado.md

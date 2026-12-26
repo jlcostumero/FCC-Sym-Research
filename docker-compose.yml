@@ -1,0 +1,19 @@
+services:
+  blindaje-gpu:
+    image: octet-scaling-bench:gpu
+    container_name: fcc_sym_blindaje_gpu
+    volumes:
+      - ./experiments:/app/experiments
+      - ./results:/app/results
+      - ../Tareas/TAREA_OCTET_CNN3D:/base:ro
+      - ../Tareas/TAREA_NN_PARETO_12_6/src:/pareto:ro
+    environment:
+      - PYTHONPATH=/base:/pareto:/app
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    command: ["python", "experiments/run_blindaje_gpu.py"]

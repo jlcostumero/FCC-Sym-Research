@@ -1,0 +1,27 @@
+{
+  "title": "Do FCC Stencils Help? A Controlled Ablation of Oh-Equivariant 3D Neural Surrogates",
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "publication_date": "2026-12-26",
+  "version": "1.0.0",
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Costumero Burgos, José Luis",
+      "orcid": "0009-0009-6913-6954",
+      "affiliation": "Independent Applied Researcher, Madrid, Spain"
+    }
+  ],
+  "description": "<p><strong>Working Paper WP-2026-FCC-01 (cs.LG / physics.comp-ph).</strong></p><p>Controlled empirical ablation testing whether face-centered cubic (FCC) 12-neighbor stencils (<code>FCC-Sym12</code>) or two-shell 12+6 extensions (<code>FCC-Sym18</code>) improve 3D neural surrogates over <code>Cubic-Sym27</code> and <code>BCC-Sym8</code> under strict parameter parity (~11.3k-11.8k), exact octahedral (O_h) symmetry, and non-redundant shell descriptors. Includes: (1) exposure and correction of a spurious -35% trilinear interpolation artifact in 3D denoising; (2) 15-paired-seed 3D wave dynamics showing single-shell <code>FCC-Sym12</code> reduces 20-step median NRMSE by 2.6x over <code>Cubic-Sym27</code> (paired Wilcoxon p=0.00006, 15/15 seeds, 0/15 vs 10/15 divergences at 50 steps) and beats calibrated classical FDTD by 31.5% at 20 steps; (3) refutation of the two-shell hypothesis (<code>FCC-Sym12</code> beats <code>FCC-Sym18</code>, p=0.0020); (4) fine-resolution convergence (~4,000 nodes), 2D negative controls, and RTX 5060 Ti GPU latency/VRAM profiling.</p><p><strong>Multi-license archive:</strong> Manuscript and figures under CC-BY-4.0; source code under MIT; numerical datasets (JSON) under CC0-1.0.</p>",
+  "keywords": [
+    "face-centered cubic lattice",
+    "Oh-equivariant neural networks",
+    "3D neural PDE surrogates",
+    "controlled ablation",
+    "autoregressive rollout stability",
+    "interpolation bias"
+  ],
+  "notes": "Reproducible archive verified via deterministic SSOT macros (81 macros), citation audit (11 verified entries), Tectonic LaTeX PDF compilation, and SHA-256 manifest.json."
+}
