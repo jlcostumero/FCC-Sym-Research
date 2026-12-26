@@ -1,7 +1,7 @@
 {
   "study_id": "WP-2026-FCC-01",
   "version": "1.1.0",
-  "generated_utc": "2026-12-26T21:49:26.130366+00:00",
+  "generated_utc": "2026-12-26T22:00:10.859223+00:00",
   "qa_status": "PASS",
   "bib_entries": 11,
   "cited_keys": 11,
@@ -68,8 +68,8 @@
       "sha256": "578e13e8139d767f3137c1a08d86e02322d769cff172b3d6dd70617a042abd94"
     },
     "publication/working_paper.tex": {
-      "size_bytes": 24480,
-      "sha256": "abce2ceab8a948c0c86eef39e2e413cc690da45427397e4365edf759e106a41f"
+      "size_bytes": 24474,
+      "sha256": "60ce70bf291fb676c4aebb2d57de1ec6692c989676e6c564788631a6b25c92b8"
     },
     "publication/resumen_ejecutivo_es.md": {
       "size_bytes": 2519,
